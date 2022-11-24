@@ -442,7 +442,7 @@ Finds all methods that instantiate instance of specified class
 |------------|------------------------|----------------------------|
 | jcClass    | `JcClassOrInterface`   | class to search            |
 
-### Examples
+#### Examples
 
 find usages of 
 ```kotlin
