@@ -286,7 +286,7 @@ Represent typed method of `JcClassType`
 | returnType       | `JcType`                    | return type name          |
 | typeParameters   | List of `JcTypedParameter`  | list of typed parameters  |
 | typeArguments    | List of `JcRefType`         | generics substitution     |
-| enclosingType    | `JcClassOrInterface`        | enclosing class           |
+| enclosingType    | `JcClassOrInterface`        | enclosing type            |
 
 ### `JcTypedField`
 
@@ -306,10 +306,9 @@ Represent typed method parameter
 | property | type       | description                     |
 |----------|------------|---------------------------------|
 | method   | `JcMethod` | enclosing method                |
-| access   | int        | access flag of method           |
 | name     | string     | parameter name of present       |
-| type     | string     | string with parameter type name |
-| index    | int        | index of parameter in method    |
+| type     | `JcType`   | parameter type                  |
+
 
 ## Hierarchy
 
@@ -413,7 +412,7 @@ Priorities are:
 - non-static class with name `build`
 - all other
 
-#### Examples
+### Examples
 
 ```kotlin
     val extension = classpath.buildersExtension()
