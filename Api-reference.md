@@ -4,9 +4,9 @@ JCDBSettings is used for creating instance of `JCDB` instance.
 
 #### `useJavaRuntime(file)`
 
-Use custom (not current process) java runtime for bytecode analysis. 
+Use custom (not current process) java runtime for bytecode analysis.
 
-There are two shortcuts `JCDBSettings#useProcessJavaRuntime` for using current process runtime (default option) and `JCDBSettings#useJavaHomeRuntime` for using Java runtime from JAVA_HOME environment variable  
+There are two shortcuts `JCDBSettings#useProcessJavaRuntime` for using current process runtime (default option) and `JCDBSettings#useJavaHomeRuntime` for using Java runtime from JAVA_HOME environment variable
 
 
 | parameter | type | description                           |
@@ -14,7 +14,7 @@ There are two shortcuts `JCDBSettings#useProcessJavaRuntime` for using current p
 | runtime   | File | Required. File points to java runtime |
 
 
-#### `persistent(location, clearOnStart)` 
+#### `persistent(location, clearOnStart)`
 
 Specify storing data properties
 
@@ -41,9 +41,9 @@ Should database look for filesystem changes
 |-----------|---------|---------------------------------------------------------------------|
 | delay     | integer | Optional. 10_000 by default. Watch interval for file system changes |
 
-#### `installFeatures(features)` 
+#### `installFeatures(features)`
 
-Which features jcdb will use 
+Which features jcdb will use
 
 | parameter | type                | description                                                          |
 |-----------|---------------------|----------------------------------------------------------------------|
@@ -86,7 +86,7 @@ Await background jobs
 
 #### `close()`
 
-Is used to clean up resources used by `jcdb` instance 
+Is used to clean up resources used by `jcdb` instance
 
 ## Classpath
 
@@ -125,7 +125,7 @@ Find type by name. Arrays, primitives are supported:
 
 
 ### `JcClassOrInterface`
-Represent bytecode from `.class` file  
+Represent bytecode from `.class` file
 
 | property        | type                         | description                                |
 |-----------------|------------------------------|--------------------------------------------|
@@ -207,7 +207,7 @@ Represent annotation
 
 #### `matches(className)`
 
-Return true if className equals annotation class. 
+Return true if className equals annotation class.
 
 ## Types
 
@@ -274,8 +274,6 @@ classDiagram
 | outerType        | `JcClassType`           | outer type if any                              |
 | innerType        | List of `JcClassType`   | inner types if any                             |
 
-
-
 ### `JcTypedMethod`
 
 Represent typed method of `JcClassType`
@@ -310,11 +308,75 @@ Represent typed method parameter
 | type     | `JcType`   | parameter type                  |
 
 
-## Hierarchy
+## Features
+
+`JcFeature` is an additional feature which can collect data from bytecode, persist it in database and use it to find some specific places.
+`JcFeature` has parameterization of request/response types.
+
+### `JcFeature`
+
+Lifecycle of feature: 
+- before indexing step. Can be used for preparing database scheme or similar
+- indexing
+- flushing indexed data to persistence storage
+- after indexing step. Can be used to setup database specific indexes.
+- update index if bytecode location is outdated and removed.
+
+#### `onSignal(signal)`
+
+Call on each step of lifecycle with respected signal
+
+| property | type       | description                                                         |
+|----------|------------|---------------------------------------------------------------------|
+| signal   | `JcSignal` | one of `BeforeIndexing`, `AfterIndexing`, `LocationRemoved`, `Drop` |
+
+
+#### `newIndexer(jcdb, location)`
+
+return new indexer for specific location
+
+| property | type                 | description                     |
+|----------|----------------------|---------------------------------|
+| jcdb     | `JCDB`               | database                        |
+| location | `RegisteredLocation` | location that should be indexed |
+
+#### `query(classpath, request)`
+
+Query index and return `Sequence` with results
+
+| property  | type           | description      |
+|-----------|----------------|------------------|
+| classpath | `JcClasspath`  | classpath        |
+| request   | Any            | request to index |
+
+
+### `ByteCodeIndexer`
+
+Indexer of bytecode. 
+
+#### `index(node)`
+
+Called for each ClassNode processed by `jcdb`. **Bytecode locations are processed in parallel. There is no strict order of processing locations.** 
+
+| property | type        | description                             |
+|----------|-------------|-----------------------------------------|
+| node     | `ClassNode` | ASM class node with method instructions |
+
+#### `flush(jooq)`
+
+Flush collected data for location into storage
+
+| property | type         | description                                                              |
+|----------|--------------|--------------------------------------------------------------------------|
+| jooq     | `DSLContext` | [Jooq](https://www.jooq.org/) - orm framework used by persistence engine |
+
+## Available features 
+
+### Hierarchy
 
 Suitable for search class hierarchies. There are two features for calculating hierarchy: one is build upon persistence of bytecode another one uses (small enough) in-memory tree called InMemoryHierarchy.
 
-#### `findSubClasses(jcClass,allHierarchy)` 
+#### `findSubClasses(jcClass,allHierarchy)`
 
 Finds all classes in Classpath that are subclasses of `jcClass`
 
@@ -323,7 +385,7 @@ Finds all classes in Classpath that are subclasses of `jcClass`
 | jcClass      | `JcClassOrInterface` or class name  | base class                                  |
 | allHierarchy | boolean                             | if true then will be return whole hierarchy |
 
-#### `findOverrides(method)` 
+#### `findOverrides(method)`
 
 Finds all methods in Classpath that override specified method
 
@@ -331,7 +393,7 @@ Finds all methods in Classpath that override specified method
 |---------------|---------------|-------------------------------------|
 | method        | `JcMethod`    | base method to search for overrides |
 
-### Examples
+#### Examples
 
 find classes that implements `java.lang.Runnable`:
 
@@ -348,7 +410,7 @@ find classes that implements `java.lang.Runnable`:
     extension.findOverrides(runMethod, allHierarchy = true) // all implementations of `Runnable#run` method
 ```
 
-## Usages (aka Call Graph)
+### Usages (aka Call Graph)
 
 Suitable to find fields and methods usages.
 
@@ -398,13 +460,13 @@ find usages of
     val result = ext.findUsages(systemOutField, FieldUsageMode.READ).toList()
 ```
 
-## Builders
+### Builders
 
 Find methods that may be used for created particular class instance with priorities.
 Heuristics used for this feature:
 - public method
 - method return type should be directly this class or one of subclasses
-- method parameters should not reference this class in any way (i.e we are looking for class A, then A, List<A>, B extends A are prohibited)   
+- method parameters should not reference this class in any way (i.e we are looking for class A, then A, List<A>, B extends A are prohibited)
 
 Priorities are:
 - static class with no parameters
@@ -412,7 +474,7 @@ Priorities are:
 - non-static class with name `build`
 - all other
 
-### Examples
+#### Examples
 
 ```kotlin
     val extension = classpath.buildersExtension()
