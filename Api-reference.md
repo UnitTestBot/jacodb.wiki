@@ -401,10 +401,20 @@ find usages of
 
 ## Builders
 
+Find methods that may be used for created particular class instance with priorities.
+Heuristics used for this feature:
+- public method
+- method return type should be directly this class or one of subclasses
+- method parameters should not reference this class in any way (i.e we are looking for class A, then A, List<A>, B extends A are prohibited)   
+
+Priorities are:
+- static class with no parameters
+- static class with parameters
+- non-static class with name `build`
+- all other
 
 #### Examples
 
-find usages of 
 ```kotlin
     val extension = classpath.buildersExtension()
     // find potential for instantiate DOM DocumentFactory builders
