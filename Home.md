@@ -23,5 +23,5 @@ General flow for contributing code:
      the necessity and quality of your suggestion.
 6. Create the pull request, and you'll see if the automated tests pass on GitHub. Your reviewer will possibly recommend
    you more tests.
-7. Please choose [lehvolk](https://github.com/lehvolk) as a reviewer. He will reassign your PR to someone else from the core team, if necessary.
+7. Please choose [@lehvolk](https://github.com/lehvolk) as a reviewer. He will reassign your PR to someone else from the core team, if necessary.
    We do our best in reviewing, but we can hardly specify the exact timeout for it. Be sure that we'll certainly answer your pull request!
