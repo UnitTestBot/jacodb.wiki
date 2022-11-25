@@ -1,4 +1,4 @@
-**Classes**
+## Classes
 
 `JcClassOrInterface` represents class file. As a result there is no `JcClassOrInterface`s for arrays and primitives.
 
@@ -52,7 +52,7 @@ classDiagram
 ``` 
 
 
-**Types**
+## Types
 
 `JcType` represents type from JVM runtime. 
 
