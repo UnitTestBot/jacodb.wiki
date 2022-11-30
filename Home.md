@@ -1,6 +1,6 @@
-# Welcome to JCDB Wiki!
+# Welcome to JacoDB Wiki!
 
-It is cozy place for JCDB documentation.
+It is cozy place for JacoDB documentation.
 
 ## Useful links
 

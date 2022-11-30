@@ -1,9 +1,9 @@
 ## Overview
 
-Feature is an interface which provide ability to store and query additional information based on bytecode. Feature can be installed only when instance of `JCDB` is created.
+Feature is an interface which provide ability to store and query additional information based on bytecode. Feature can be installed only when instance of `JacoDB` is created.
 
 ```kotlin
-    val db = jcdb {
+    val db = jacodb {
         useProcessJRE()
         persistent("/tmp/compilation-db/${System.currentTimeMillis()}") // persist data
         installFeatures(Usages, InMemoryHierarchy)
@@ -13,7 +13,7 @@ Feature is an interface which provide ability to store and query additional info
 
 ### `InMemoryHierarchy` feature
 
-By default `JCDB` stores information about class hierarchy in sql database (table `ClassHierarchies` with columns: class_id, super_id, is_interface).
+By default `JacoDB` stores information about class hierarchy in sql database (table `ClassHierarchies` with columns: class_id, super_id, is_interface).
 This brings ability to retrieve whole hierarchy for particular class with recursive sql query. Recursive queries are quite common and quite slow.
 
 `InMemoryHierarchy` - solves performance problem op built-in solution. It's introduce in-memory cache which fast searching. 
@@ -28,7 +28,7 @@ Brings ability to find out places where methods and fields are used.
 It's recommended to install `InMemoryHierarchy` for performance purposes
 
 ```kotlin
-    val db = jcdb {
+    val db = jacodb {
         useProcessJRE()
         load(allClasspath)
         persistent("/tmp/compilation-db/${System.currentTimeMillis()}") // persist data

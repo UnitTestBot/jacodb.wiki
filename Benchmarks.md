@@ -10,10 +10,10 @@
 Benchmark runs across different scopes of java bytecode with following meanings:
 - runtime - only java runtime without any additional dependencies
 - runtime + guava - java runtime with one jar for guava 
-- runtime + project classpath - java runtime with all visible dependencies of `jcdb` project
+- runtime + project classpath - java runtime with all visible dependencies of `JacoDB` project
 - runtime + Idea community - java runtime with all visible dependencies of `IDEA community` project
 
-`JCDB` benchmarks also include scheme when `Usages` feature is installed 
+`JacoDB` benchmarks also include scheme when `Usages` feature is installed 
 
 ### JCDB
 
