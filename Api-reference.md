@@ -65,7 +65,16 @@ Which features jacodb will use
 
 #### `classpath(dirOrJars)`
 
-Creates classpath instances
+Creates classpath instances. Not processed bytecode locations will be processed before `JcClasspath` instance will be created. 
+All JVM runtime locations are included by default.
+
+| parameter  | type            | description                                                      |
+|------------|-----------------|------------------------------------------------------------------|
+| dirOrJars  | List of `File`  | List of files with bytecode to be loaded included into classpath |
+
+#### `load(dirOrJars)`
+
+Load specified bytecode locations into database
 
 | parameter  | type            | description                                                  |
 |------------|-----------------|--------------------------------------------------------------|
