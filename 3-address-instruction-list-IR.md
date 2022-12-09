@@ -186,3 +186,13 @@ a given predicate.
 `JcRawInstList` can be converted back to the ASM `MethodNode` using `MethodNodeBuilder.build()`
 method. The conversion process is pretty straightforward and does not require any additional
 comments.
+
+## Examples
+
+#### Block graph for binary search implementation with try-catch
+
+<img src="https://raw.githubusercontent.com/UnitTestBot/jacodb/main/docs/svg/graph-IRExamples-runBinarySearchIterativelyTryCatch-3.svg" alt="Block graph">
+
+#### Control Flow graph for binary search implementation with try-catch
+
+<img src="https://raw.githubusercontent.com/UnitTestBot/jacodb/main/docs/svg/block-graph-IRExamples-runBinarySearchIterativelyTryCatch-3.svg" alt="Control Flow graph">
