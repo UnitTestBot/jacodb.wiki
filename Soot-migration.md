@@ -126,7 +126,7 @@ classpath.findMethod("length").instructionList()
 <td>
 
 ```java
-ClassicCompleteUnitGraph graph = new ClassicCompleteUnitGraph(sootMmthod.getActiveBody());
+new ClassicCompleteUnitGraph(sootMmthod.getActiveBody());
 ```
 </td>
 <td>
@@ -171,43 +171,7 @@ ext.findOverrides(method)
 </tr>
 </table>
 
-
-
-### Hierarchy
-
-<table>
-<tr>
-    <td> Soot </td>
-    <td> JacoDB </td>
-</tr>
-<tr>
-<td>
-
-```java
-Hierarchy h = new Hierarchy();
-h.getDirectSubclassesOf(clazz);
-h.getDirectSubinterfacesOf(clazz);
-```
-</td>
-<td>
-
-```kotlin
-val db = jacodb {
-    // highly recommend to install InMemoryHierarchy extension
-    install(InMemoryHierarchy)
-}
-
-val ext = classpath.hierarchyExt()
-ext.findSubClasses(clazz, allHierarchy = true)
-ext.findOverrides(method)
-```
-</td>
-</tr>
-</table>
-
-
-
-### Hierarchy
+### Call graph/Usages
 
 <table>
 <tr>
@@ -228,7 +192,7 @@ cg.edgesOutOf(edge);
 ```kotlin
 val db = jacodb {
     // highly recommend to install InMemoryHierarchy extension
-    install(usages, InMemoryHierarchy)
+    install(Usages, InMemoryHierarchy)
 }
 
 val ext = classpath.usagesExt()
