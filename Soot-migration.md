@@ -2,21 +2,21 @@
 
 Terminology:
 
-|                                   | Soot                     | JacoDB             |
-|-----------------------------------|--------------------------|--------------------|
-| bytecode storage                  | -                        | JacoDB             |
-| scope of visible classes          | Scene                    | JcClasspath        |
-| class                             | SootClass                | JcClassOrInterface |
-| class method                      | SootMethod               | JcMethod           |
-| class field                       | SootField                | JcField            |
-| type (with generics substitution) | -                        | JcJvmType          |
-| 3-address bytecode representation | JimpleBody               | JcRawInstList      |
-| control flow graph                | ClassicCompleteUnitGraph | JcGraph            |
-| class hierarchy                   | Hierarchy                | HierarchyExt       |
-| call graph                        | CallGraph                | UsagesExt          |
+|                                                                                                                                      | Soot                     | JacoDB             |
+|--------------------------------------------------------------------------------------------------------------------------------------|--------------------------|--------------------|
+| [bytecode storage](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#create-storage)                                         | -                        | JacoDB             |
+| [scope of visible classes](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#create-storage)                                 | Scene                    | JcClasspath        |
+| [class](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#find-class)                                                        | SootClass                | JcClassOrInterface |
+| class method                                                                                                                         | SootMethod               | JcMethod           |
+| class field                                                                                                                          | SootField                | JcField            |
+| type (with generics substitution)                                                                                                    | -                        | JcJvmType          |
+| [3-address bytecode representation](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#get-3-address-bytecode-representation) | JimpleBody               | JcRawInstList      |
+| [control flow graph](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#get-control-flow-graph)                               | ClassicCompleteUnitGraph | JcGraph            |
+| [class hierarchy](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#hierarchy)                                               | Hierarchy                | HierarchyExt       |
+| [call graph](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#call-graphusages)                                             | CallGraph                | UsagesExt          |
 
 # Recommendations
-
+ 
 1. do not forget to close resource: `JcClasspath`, `JacoDB`. 
 2. Creating classpath is a heavy operation involving I/O. All jars/folders passed to classpath are checked for:
    1. processed before
