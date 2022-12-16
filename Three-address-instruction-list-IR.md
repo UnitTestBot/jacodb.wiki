@@ -69,7 +69,7 @@ Here is the list of `JcRawExpr` implementations:
     * `JcRawArgument`
     * `JcRawLocal`
     * `JcRawConstant`
-  * `JcRawComplexValue` &mdash; Complex value that has sub-values.
+  * `JcRawComplexValue` &mdash; Complex value that has subvalues.
     * `JcRawFieldRef` &mdash; Field reference. Can be used both as a field read access (e.g. `a = x.y`)
       and field store access (e.g. `x.y = a`).
     * `JcRawArrayAccess` &mdash; Array element reference. Can be used both as an array read access (e.g. `a = x[y]`)
