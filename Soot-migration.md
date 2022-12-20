@@ -40,48 +40,48 @@ Terminology:
    <td>Soot</td>
    <td>
 
-   ```java
-   // points to specific runtime version
-   G.v().initJdk(new G.JreInfo(location, version)); 
-   Options options = Options.v();
-   options.set_soot_classpath(files);
-   Scene.v().loadNecessaryClasses();
-   PackManager.v().runPacks();
-   ```
+```java
+// points to specific runtime version
+G.v().initJdk(new G.JreInfo(location, version)); 
+Options options = Options.v();
+options.set_soot_classpath(files);
+Scene.v().loadNecessaryClasses();
+PackManager.v().runPacks();
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Java)</td>
    <td>
 
-   ```java
-   var db = JacoDB.async(new JcSettings()
-       // points to specific runtime version
-        .useJavaRuntime(runtimeFolder)
-       // jars to process
-        .loadByteCode(Arrays.asList(jar1, jar2))
-       // persist all information to improve performance between restarts
-        .persistent("/home/user/jcdb.db", false)
-   ).get();
-   var classpath = db.asyncClasspath(listOf(jar1)).get();
-   ```
+```java
+var db = JacoDB.async(new JcSettings()
+    // points to specific runtime version
+     .useJavaRuntime(runtimeFolder)
+    // jars to process
+     .loadByteCode(Arrays.asList(jar1, jar2))
+    // persist all information to improve performance between restarts
+     .persistent("/home/user/jcdb.db", false)
+).get();
+var classpath = db.asyncClasspath(listOf(jar1)).get();
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Kotlin)</td>
    <td>
 
-   ```kotlin
-   val db = jacodb {
-       // points to specific runtime version
-       useJavaRuntime(runtimeFolder)
-       // jars to process
-       loadByteCode(listOf(jar1, jar2))
-       // persist all information to improve performance between restarts
-       persistent(location = "/home/user/jcdb.db", clearOnStart = false)
-   }
-   val classpath = db.classpath(listOf(jar1))
-   ```
+```kotlin
+val db = jacodb {
+    // points to specific runtime version
+    useJavaRuntime(runtimeFolder)
+    // jars to process
+    loadByteCode(listOf(jar1, jar2))
+    // persist all information to improve performance between restarts
+    persistent(location = "/home/user/jcdb.db", clearOnStart = false)
+}
+val classpath = db.classpath(listOf(jar1))
+```
    </td>
 </tr>
 </table>
@@ -93,27 +93,27 @@ Terminology:
    <td>Soot</td>
    <td>
    
-   ```java
-   SootClass clazz = Scene.v().getSootClass("java.lang.String");
-   ```
+```java
+SootClass clazz = Scene.v().getSootClass("java.lang.String");
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Java)</td>
    <td>
    
-   ```java
-   var clazz = classpath.findClassOrNull("java.lang.String")
-   ```
+```java
+var clazz = classpath.findClassOrNull("java.lang.String")
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Kotlin)</td>
    <td>
    
-   ```kotlin
-   val clazz = classpath.findClassOrNull("java.lang.String")
-   ```
+```kotlin
+val clazz = classpath.findClassOrNull("java.lang.String")
+```
    </td>
 </tr>
 </table>
@@ -126,30 +126,30 @@ Terminology:
    <td>Soot</td>
    <td>
    
-   ```java
-   SootClass clazz = Scene.v().getSootClass("java.lang.String");
-   clazz.getMethod("length", Lists.emptyList()).retrieveActiveBody()
-   ```
+```java
+SootClass clazz = Scene.v().getSootClass("java.lang.String");
+clazz.getMethod("length", Lists.emptyList()).retrieveActiveBody()
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Java)</td>
    <td>
 
-   ```java
-   var clazz = classpath.findClassOrNull("java.lang.String");
-   Api.findMethodOrNull(clazz, "length").instructionList();
-   ```
+```java
+var clazz = classpath.findClassOrNull("java.lang.String");
+Api.findMethodOrNull(clazz, "length").instructionList();
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Kotlin)</td>
    <td>
 
-   ```kotlin
-   val clazz = classpath.findClassOrNull("java.lang.String") ?: throw  IllegalStateException()
-   classpath.findMethodOrNull("length").instructionList()
-   ```
+```kotlin
+val clazz = classpath.findClassOrNull("java.lang.String") ?: throw  IllegalStateException()
+classpath.findMethodOrNull("length").instructionList()
+```
    </td>
 </tr>
 </table>
@@ -161,27 +161,27 @@ Terminology:
    <td>Soot</td>
    <td>
    
-   ```java
-   new ClassicCompleteUnitGraph(sootMethod.getActiveBody());
-   ```
+```java
+new ClassicCompleteUnitGraph(sootMethod.getActiveBody());
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Java)</td>
    <td>
    
-   ```java
-   var cfg = jcMethod.instructionList().graph()
-   ```
+```java
+var cfg = jcMethod.instructionList().graph()
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Kotlin)</td>
    <td>
    
-   ```kotlin
-   val cfg = jcMethod.instructionList().graph()
-   ```
+```kotlin
+val cfg = jcMethod.instructionList().graph()
+```
    </td>
 </tr>
 </table>
@@ -194,42 +194,40 @@ Terminology:
    <td>Soot</td>
    <td>
    
-   ```java
-   Hierarchy h = new Hierarchy();
-   h.getDirectSubclassesOf(clazz);
-   h.getDirectSubinterfacesOf(clazz);
-   ```
+```java
+Hierarchy h = new Hierarchy();
+h.getDirectSubclassesOf(clazz);
+h.getDirectSubinterfacesOf(clazz);
+```
    </td>
 <tr>
    <td>JacoDB(Java)</td>
    <td>
    
-   
-   ```java
-      var db = JacoDB.async(new JcSettings()
-        .install(InMemoryHierarchy.INSTANCE)
-      ).get();
-      val ext = classpath.asyncHierarchy().get();
-      ext.findSubClasses(clazz, allHierarchy = true)
-      ext.findOverrides(method)
-   ```
+```java
+var db = JacoDB.async(new JcSettings()
+  .install(InMemoryHierarchy.INSTANCE)
+).get();
+val ext = classpath.asyncHierarchy().get();
+ext.findSubClasses(clazz, allHierarchy = true)
+ext.findOverrides(method)
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Kotlin)</td>
    <td>
    
-   
-   ```kotlin
-   val db = jacodb {
-       // highly recommend to install this extension
-       install(InMemoryHierarchy)
-   }
-   
-   val ext = classpath.hierarchyExt()
-   ext.findSubClasses(clazz, allHierarchy = true)
-   ext.findOverrides(method)
-   ```
+```kotlin
+val db = jacodb {
+    // highly recommend to install this extension
+    install(InMemoryHierarchy)
+}
+
+val ext = classpath.hierarchyExt()
+ext.findSubClasses(clazz, allHierarchy = true)
+ext.findOverrides(method)
+```
    </td>
 </tr>
 </table>
@@ -241,44 +239,44 @@ Terminology:
    <td>Soot</td>
    <td>
    
-   ```java
-   CallGraph cg = new CallGraph();
-   cg.edgesInto(edge);
-   cg.edgesOutOf(edge);
-   ```
+```java
+CallGraph cg = new CallGraph();
+cg.edgesInto(edge);
+cg.edgesOutOf(edge);
+```
    </td>
 <tr>
    <td>JacoDB(Java)</td>
    <td>
    
-   ```java
-      var db = JacoDB.async(new JcSettings()
-        // highly recommend to install InMemoryHierarchy extension
-        .install(InMemoryHierarchy.INSTANCE, Usages.INSTANCE)
-        ).get(); 
-        
-      var ext = classpath.asyncUsages();
-      ext.findUsages(field, FieldUsageMode.READ);
-      ext.findUsages(field, FieldUsageMode.WRITE);
-      ext.findUsages(method);
-   ```
+```java
+var db = JacoDB.async(new JcSettings()
+  // highly recommend to install InMemoryHierarchy extension
+  .install(InMemoryHierarchy.INSTANCE, Usages.INSTANCE)
+  ).get(); 
+  
+var ext = classpath.asyncUsages();
+ext.findUsages(field, FieldUsageMode.READ);
+ext.findUsages(field, FieldUsageMode.WRITE);
+ext.findUsages(method);
+```
    </td>
 </tr>
 <tr>
    <td>JacoDB(Kotlin)</td>
    <td>
    
-   ```kotlin
-   val db = jacodb {
-       // highly recommend to install InMemoryHierarchy extension
-       install(Usages, InMemoryHierarchy)
-   }
-   
-   val ext = classpath.usagesExt()
-   ext.findUsages(field, FieldUsageMode.READ)
-   ext.findUsages(field, FieldUsageMode.WRITE)
-   ext.findUsages(method)
-   ```
+```kotlin
+val db = jacodb {
+    // highly recommend to install InMemoryHierarchy extension
+    install(Usages, InMemoryHierarchy)
+}
+
+val ext = classpath.usagesExt()
+ext.findUsages(field, FieldUsageMode.READ)
+ext.findUsages(field, FieldUsageMode.WRITE)
+ext.findUsages(method)
+```
    </td>
 </tr>
 </table>
