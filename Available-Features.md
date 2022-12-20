@@ -2,6 +2,16 @@
 
 Feature is an interface which provide ability to store and query additional information based on bytecode. Feature can be installed only when instance of `JacoDB` is created.
 
+Java
+```java
+    var db = JacoDb.async(new JcSettings()
+        .useProcessJRE()
+        .persistent("/tmp/compilation-db/${System.currentTimeMillis()}") // persist data
+        .installFeatures(Usages.INSTANCE, InMemoryHierarchy.INSTANCE)
+    ).get();
+```
+
+Kotlin
 ```kotlin
     val db = jacodb {
         useProcessJRE()
@@ -27,6 +37,22 @@ Brings ability to find out places where methods and fields are used.
 
 It's recommended to install `InMemoryHierarchy` for performance purposes
 
+Java
+```java
+    var db = JacoDb.async(new JcSettings()
+        .useProcessJRE()
+        .persistent("/tmp/compilation-db/${System.currentTimeMillis()}") // persist data
+        .installFeatures(Usages.INSTANCE, InMemoryHierarchy.INSTANCE)
+    ).get();
+    var method = run; // java.lang.Runnable#run method
+    var field = field; // java.lang.String#value field
+
+    var cp = db.asyncClasspath(allClasspath).get();
+    cp.findUsages(method); // sequence of methods which calls `method`
+    cp.findUsages(field, FieldUsageMode.READ); // sequence of fields which reads `field` value
+```
+
+Kotlin
 ```kotlin
     val db = jacodb {
         useProcessJRE()
