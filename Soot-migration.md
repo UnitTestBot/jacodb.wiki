@@ -16,16 +16,16 @@ Terminology:
 | [call graph](https://github.com/UnitTestBot/jacodb/wiki/Soot-migration#call-graphusages)                                             | CallGraph                | UsagesExt          |
 
 # Recommendations
- 
-1. do not forget to close resource: `JcClasspath`, `JacoDB`. 
-2. Creating classpath is a heavy operation involving I/O. All jars/folders passed to classpath are checked for:
-   1. processed before
-   2. has changed since processed before
-   3. processing if they are not processed
-   As a result good code should try to reuse classpath instance. After that it's recommended to call `close` method to take JacoDB possibility to delete processed resources that are out-of-date with file-system  
-3. If there is a chance that code will call for class hierarchies then it's better to install `InMemoryHierarchy` feature.
-4. Persist data in file system is usable if your code base is huge enough or live after process restart is possible.
-5. Install only features that are required for this database.
+
+1. Remember to close the resource: `JcClasspath`, `JacoDB`.
+2. Creating classpath is a heavy operation involving I/O. All the JAR files or folders passed to a classpath are checked. We check:
+   * whether they have been processed already,
+   * whether they have been changed since having been processed before,
+   * whether they are being processed right now as they have not been processed already.
+     As a result, the code should try to reuse a classpath instance. After that, we recommend to call the `close` method as JacoDB is able to delete the processed resources which seem to be out of date with regard to the file system.
+3. If there is a chance that the code calls for class hierarchies, then it's better to install the `InMemoryHierarchy` feature.
+4. Use persisted data in the file system if your code base is huge enough or if living after the process restart is possible.
+5. Install only those features that are required for this database.
 
 # Operations
 
