@@ -33,10 +33,6 @@ Terminology:
 
 <table>
 <tr>
-    <td></td>
-    <td></td>
-</tr>
-<tr>
    <td>Soot</td>
    <td>
 
