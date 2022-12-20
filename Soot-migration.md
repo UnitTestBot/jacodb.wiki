@@ -59,10 +59,10 @@ Terminology:
        // points to specific runtime version
         .useJavaRuntime(runtimeFolder)
        // jars to process
-        .loadByteCode(listOf(jar1, jar2))
+        .loadByteCode(Lists.newArrayList(jar1, jar2))
        // persist all information to improve performance between restarts
         .persistent("/home/user/jcdb.db", false)
-        ).get();
+   ).get();
    var classpath = db.asyncClasspath(listOf(jar1)).get();
    ```
    </td>
@@ -162,7 +162,7 @@ Terminology:
    <td>
    
    ```java
-   new ClassicCompleteUnitGraph(sootMmthod.getActiveBody());
+   new ClassicCompleteUnitGraph(sootMethod.getActiveBody());
    ```
    </td>
 </tr>
@@ -208,7 +208,7 @@ Terminology:
    ```java
       var db = JacoDB.async(new JcSettings()
         .install(InMemoryHierarchy.INSTANCE)
-        ).get();
+      ).get();
       val ext = classpath.asyncHierarchy().get();
       ext.findSubClasses(clazz, allHierarchy = true)
       ext.findOverrides(method)
@@ -252,12 +252,12 @@ Terminology:
    <td>
    
    ```java
-     var db = JacoDB.async(new JcSettings()
+      var db = JacoDB.async(new JcSettings()
         // highly recommend to install InMemoryHierarchy extension
         .install(InMemoryHierarchy.INSTANCE, Usages.INSTANCE)
         ).get(); 
         
-       var ext = classpath.asyncUsages();
+      var ext = classpath.asyncUsages();
       ext.findUsages(field, FieldUsageMode.READ);
       ext.findUsages(field, FieldUsageMode.WRITE);
       ext.findUsages(method);
