@@ -4,10 +4,10 @@ It is cozy place for JacoDB documentation.
 
 ## Useful links
 
-- [Overview](../../)
-- [Difference between Classes and Types](../Classes-and-Types)
-- [Full api reference](../Api-reference)
-- [Benchmarks](../Benchmarks)
+- [Overview](../)
+- [Difference between Classes and Types](./Classes-and-Types)
+- [Full api reference](./Api-reference)
+- [Benchmarks](./Benchmarks)
 
 ## Contribution guide
 
