@@ -7,6 +7,7 @@ It is cozy place for JacoDB documentation.
 - [Overview](../)
 - [Difference between Classes and Types](./Classes-and-Types)
 - [Full api reference](./Api-reference)
+- [3-address bytecode representation](./Three-address-instruction-list-IR)
 - [Benchmarks](./Benchmarks)
 
 ## Contribution guide
