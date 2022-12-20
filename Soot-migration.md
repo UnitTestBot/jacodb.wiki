@@ -59,7 +59,7 @@ Terminology:
        // points to specific runtime version
         .useJavaRuntime(runtimeFolder)
        // jars to process
-        .loadByteCode(Lists.newArrayList(jar1, jar2))
+        .loadByteCode(Arrays.asList(jar1, jar2))
        // persist all information to improve performance between restarts
         .persistent("/home/user/jcdb.db", false)
    ).get();
