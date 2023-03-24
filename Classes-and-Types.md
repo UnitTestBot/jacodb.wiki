@@ -15,7 +15,7 @@ classDiagram
     }
 
     class JcByteCodeLocation {
-       +Map~String, InputStream~ classes 
+       +Map<String, InputStream> classes 
     }
 
     class JcDeclaration {
