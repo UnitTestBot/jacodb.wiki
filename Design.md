@@ -1,6 +1,6 @@
 # Requirements
 
-Java Compilation Database is a library that allows you to get information about Java bytecode outside the JVM process and to store it in a database. While Java `Reflection` makes it possible to inspect code at runtime, Java Compilation Database does the same for bytecode stored in a file system.
+JacoDB is a library that allows you to get information about Java bytecode outside the JVM process and to store it in a database. While Java `Reflection` makes it possible to inspect code at runtime, Java Compilation Database does the same for bytecode stored in a file system.
 
 These are basic requirements for database implementation:
 
@@ -34,7 +34,7 @@ classDiagram
     }
 
     class JcByteCodeLocation {
-       +Map~String, InputStream~ classes 
+       +Map<String, InputStream> classes 
     }
 
     class JcDeclaration {
