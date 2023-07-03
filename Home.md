@@ -14,13 +14,14 @@ It is cozy place for JacoDB documentation.
 
 General flow for contributing code:
 
-1. Create your own fork of the code.
-2. Clone the forked repository to your local machine.
+1. Create issue for feature/bug
+2. Create your own fork of the code from **develop** branch.
 3. Implement changes.
 5. Test your code:
    * Before creating the pull request perform the tests you find necessary for your code changes.
    * When implementing something new, it's great to find real users and ask them to try out your feature — to prove
      the necessity and quality of your suggestion.
+   * Check coverage report. You should not decrease coverage by your changes.
 6. Create the pull request, and you'll see if the automated tests pass on GitHub. Your reviewer will possibly recommend
    you more tests.
 7. Please choose [@lehvolk](https://github.com/lehvolk) as a reviewer. He will reassign your PR to someone else from the core team, if necessary.
